@@ -1,14 +1,14 @@
 import logging
-
+import config
 import chromadb
 
 class VectorDB:
-    def __init__(self, collection_name):
-        self.chroma_client = chromadb.PersistentClient(path='/Users/halitdonmez/Desktop/workspace/rag-python-project/resources')
-        self.collection = self.chroma_client.get_or_create_collection(name=collection_name)
+    def __init__(self):
+        self.chroma_client = chromadb.PersistentClient(path=config.CHROMA_PATH)
+        self.collection = self.chroma_client.get_or_create_collection(name=config.COLLECTION_NAME)
 
     def add_to_collection(self, chunks, embeddings):
-        self.collection.add(
+        self.collection.upsert(
             ids=[str(i) for i in range(len(chunks))],
             embeddings=embeddings,
             documents=chunks

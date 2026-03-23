@@ -7,7 +7,7 @@ from prompt_generator import generate_prompt
 import logging
 
 logger = logging.getLogger(__name__)
-
+# python main.py ingest --pdf path/to/file.pdf
 class Orchestrator:
     def __init__(self):
         self.file_loader = FileLoader(path='/Users/halitdonmez/Desktop/workspace/rag-python-project/resources/sample.pdf',
