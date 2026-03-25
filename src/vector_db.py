@@ -7,9 +7,9 @@ class VectorDB:
         self.chroma_client = chromadb.PersistentClient(path=config.CHROMA_PATH)
         self.collection = self.chroma_client.get_or_create_collection(name=config.COLLECTION_NAME)
 
-    def add_to_collection(self, chunks, embeddings):
+    def add_to_collection(self, chunks, embeddings, ids):
         self.collection.upsert(
-            ids=[str(i) for i in range(len(chunks))],
+            ids=ids,
             embeddings=embeddings,
             documents=chunks
         )

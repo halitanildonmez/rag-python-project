@@ -1,24 +1,40 @@
-# This is a sample Python script.
-# Press ⌃R to execute it or replace it with your code.
-# Press Double ⇧ to search everywhere for classes, files, tool windows, actions, and settings.
 import logging
+import argparse
+import sys
+from ingest_pipeline import IngestionPipeline
 
-from orchestrator import Orchestrator
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+    datefmt="%H:%M:%S",
+)
+logger = logging.getLogger(__name__)
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press ⌘F8 to toggle the breakpoint.
+def ingest_pipeline(args):
+    ingest_pipeline_command = IngestionPipeline()
+    ingest_pipeline_command.ingest(args.pdf_file_path)
 
-def start_bot():
-    print_hi('PyCharm')
+def main():
+    parser = argparse.ArgumentParser(
+        prog='RAG Application',
+        description='Simple RAG Application',
+        epilog='load pdf files and run llm based on their content')
+
+    subparsers = parser.add_subparsers(dest='command')
+
+    ingest_parser = subparsers.add_parser('ingest', help='Ingest a pdf file')
+    ingest_parser.add_argument('--pdf-file-path', type=str, required=True)
+    ingest_parser.set_defaults(func=ingest_pipeline)
+
+    try:
+        args = parser.parse_args()
+        args.func(args)
+    except Exception as e:
+        logger.error(e)
+        raise e
+    except KeyboardInterrupt:
+        sys.exit(130)
 
 if __name__ == '__main__':
-    start_bot()
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    orchestrator = Orchestrator()
-    response = orchestrator.prompt_agent('how much tax do i have to pay')
-    print(response)
-
+    main()
 
