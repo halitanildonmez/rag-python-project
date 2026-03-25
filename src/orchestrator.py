@@ -12,7 +12,7 @@ class Orchestrator:
     def __init__(self):
         self.file_loader = FileLoader(path='/Users/halitdonmez/Desktop/workspace/rag-python-project/resources/sample.pdf',
                                       output_path='/Users/halitdonmez/Desktop/workspace/rag-python-project/resources/sample.txt')
-        self.vector_db = VectorDB(collection_name="rag-collection")
+        self.vector_db = VectorDB()
         self.text_embedder = TextEmbedder()
         self.chunker = TextChunker()
         self.llm_agent = LlmAgent()

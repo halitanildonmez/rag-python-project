@@ -2,6 +2,7 @@ import logging
 import argparse
 import sys
 from ingest_pipeline import IngestionPipeline
+from query_pipeline import QueryPipeline
 
 logging.basicConfig(
     level=logging.INFO,
@@ -14,6 +15,11 @@ def ingest_pipeline(args):
     ingest_pipeline_command = IngestionPipeline()
     ingest_pipeline_command.ingest(args.pdf_file_path)
 
+def query_pipeline(args):
+    query_pipeline_command = QueryPipeline()
+    res = query_pipeline_command.query(args.query)
+    logger.info(res)
+
 def main():
     parser = argparse.ArgumentParser(
         prog='RAG Application',
@@ -25,6 +31,10 @@ def main():
     ingest_parser = subparsers.add_parser('ingest', help='Ingest a pdf file')
     ingest_parser.add_argument('--pdf-file-path', type=str, required=True)
     ingest_parser.set_defaults(func=ingest_pipeline)
+
+    query_parser = subparsers.add_parser('query', help='Ask a question')
+    query_parser.add_argument('--query', type=str, required=True)
+    query_parser.set_defaults(func=query_pipeline)
 
     try:
         args = parser.parse_args()
