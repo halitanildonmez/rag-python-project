@@ -26,7 +26,6 @@ class Orchestrator:
 
 
     def get_context(self, query):
-        self.vector_db.get_collection()
         query_embedded = self.text_embedder.encode_document([query]).tolist()
         results = self.vector_db.query_collection(query_embedded)
         relevant_chunks = results["documents"][0]

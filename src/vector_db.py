@@ -14,9 +14,9 @@ class VectorDB:
             documents=chunks
         )
 
-    def get_collection(self):
+    def get_collection_count(self):
         collections = self.chroma_client.list_collections()
-        logging.log(msg=collections, level=logging.INFO)
+        return len(collections)
 
-    def query_collection(self, embeddings, n_results=3):
+    def query_collection(self, embeddings, n_results=config.TOP_K):
         return self.collection.query(query_embeddings=embeddings, n_results=n_results)
