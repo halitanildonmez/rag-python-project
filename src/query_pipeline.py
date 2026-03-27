@@ -1,10 +1,10 @@
-from src.exceptions import CollectionEmptyError
 from vector_db import VectorDB
 from text_embedder import TextEmbedder
-from llm_agent import LlmAgent
+import llm_agent
+from llm_response import LLMResponse
 from chunker import TextChunker
 import logging
-from exceptions import QueryError, EmbeddingError, LLMError
+from exceptions import QueryError, EmbeddingError, LLMError, CollectionEmptyError
 
 logger = logging.getLogger(__name__)
 
@@ -13,7 +13,6 @@ class QueryPipeline:
         self.db = VectorDB()
         self.text_embedder = TextEmbedder()
         self.chunker = TextChunker()
-        self.llm_agent = LlmAgent()
 
     def query(self, query):
         if not query.strip() or query.strip() == "":
@@ -35,10 +34,8 @@ class QueryPipeline:
             raise QueryError(f"failed to retrieve context {e}") from e
 
         try:
-            response = self.llm_agent.prompt_agent(prompt, context)
-            if "response" not in response:
-                raise LLMError("LLM did not return a valid response")
-            return response["response"]
+            response = llm_agent.prompt_agent(query, context)
+            return response.response
         except LLMError as llm_error:
             raise llm_error
         except Exception as e:

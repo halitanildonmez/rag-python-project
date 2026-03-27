@@ -33,7 +33,7 @@ def main():
     ingest_parser.set_defaults(func=ingest_pipeline)
 
     query_parser = subparsers.add_parser('query', help='Ask a question')
-    query_parser.add_argument('--query', type=str, required=True)
+    query_parser.add_argument('query', help='Your question')
     query_parser.set_defaults(func=query_pipeline)
 
     try:

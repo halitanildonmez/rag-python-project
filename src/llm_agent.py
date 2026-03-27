@@ -1,11 +1,10 @@
-import logging
 from ollama import chat
 import requests
-import json
 import config
 import logging
-
 from prompt_generator import generate_prompt
+from exceptions import LLMError
+from llm_response import LLMResponse
 
 logger = logging.getLogger(__name__)
 
@@ -15,25 +14,21 @@ def start_ollama_if_not_running():
     except requests.ConnectionError:
         print("Ollama is already running")
 
-class LlmAgent:
-    def prompt_agent(self, question: str, context: str,  max_retries: int = config.NUM_RETRIES) -> dict:
-        for _ in range(max_retries):
-            error_message = ""
-            try:
-                prompt = generate_prompt(question, context, error_message)
-                response = chat(model='llama3.1:8b', messages=[
-                    {
-                        'role': 'user',
-                        'content': f'{prompt}',
-                    },
-                ], format='json')
-                logger.info("raw response {}", response)
-                parsed = json.loads(response.message.content)
-                return {
-                    "response": parsed,
-                }
-            except Exception as e:
-                error_message += f"\n{e}"
-        return {
-            "analysis": ""
-        }
+def prompt_agent(question: str, context: str,  max_retries: int = config.NUM_RETRIES) -> LLMResponse:
+    error_message = ""
+    for _ in range(max_retries):
+        try:
+            prompt = generate_prompt(question, context, error_message)
+            response = chat(model='llama3.1:8b', messages=[
+                {
+                    'role': 'user',
+                    'content': f'{prompt}',
+                },
+            ], format=LLMResponse.model_json_schema())
+            logger.log(logging.INFO, f"{error_message}: {response}")
+            parsed = LLMResponse.model_validate_json(response.message.content)
+            logger.info(f"Parsed response: {parsed}")
+            return parsed
+        except Exception as e:
+            error_message = f"{e}"
+    raise LLMError("failed to run the agent")
