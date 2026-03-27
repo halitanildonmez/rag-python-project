@@ -1,7 +1,6 @@
 from vector_db import VectorDB
 from text_embedder import TextEmbedder
 import llm_agent
-from llm_response import LLMResponse
 from chunker import TextChunker
 import logging
 from exceptions import QueryError, EmbeddingError, LLMError, CollectionEmptyError

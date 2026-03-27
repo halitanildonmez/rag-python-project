@@ -3,6 +3,7 @@ import argparse
 import sys
 from ingest_pipeline import IngestionPipeline
 from query_pipeline import QueryPipeline
+from clean_sources_pipeline import clear_collection
 
 logging.basicConfig(
     level=logging.INFO,
@@ -20,6 +21,9 @@ def query_pipeline(args):
     res = query_pipeline_command.query(args.query)
     logger.info(res)
 
+def clear(args):
+    clear_collection()
+
 def main():
     parser = argparse.ArgumentParser(
         prog='RAG Application',
@@ -35,6 +39,9 @@ def main():
     query_parser = subparsers.add_parser('query', help='Ask a question')
     query_parser.add_argument('query', help='Your question')
     query_parser.set_defaults(func=query_pipeline)
+
+    query_parser = subparsers.add_parser('clear', help='Clean all entries and start new')
+    query_parser.set_defaults(func=clear)
 
     try:
         args = parser.parse_args()
