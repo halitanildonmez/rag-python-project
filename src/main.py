@@ -1,6 +1,7 @@
 import logging
 import argparse
 import sys
+from exceptions import RAGError
 from ingest_pipeline import IngestionPipeline
 from query_pipeline import QueryPipeline
 from clean_sources_pipeline import clear_collection
@@ -47,8 +48,8 @@ def main():
         args = parser.parse_args()
         args.func(args)
     except Exception as e:
-        logger.error(e)
-        raise e
+        logger.error(f"Application failed to run. Refer to the earlier logs: {e}")
+        raise RAGError("Application failed. Refer to the application logs for more details")
     except KeyboardInterrupt:
         sys.exit(130)
 

@@ -5,7 +5,6 @@ services:
       - chroma_data:/app/db      # ChromaDB persistence
       - ./data:/app/data         # input PDFs
     environment:
-      - OLLAMA_HOST=http://ollama:11434
       - CHROMA_PATH=/app/db
     depends_on:
       - ollama

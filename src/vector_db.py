@@ -14,8 +14,7 @@ class VectorDB:
         )
 
     def get_collection_count(self):
-        collections = self.chroma_client.list_collections()
-        return len(collections)
+        return self.collection.count()
 
     def query_collection(self, embeddings, n_results=config.TOP_K):
         return self.collection.query(query_embeddings=embeddings, n_results=n_results)

@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 
 def start_ollama_if_not_running():
     try:
-        requests.get("http://localhost:11434")
+        requests.get(config.OLLAMA_MODEL_URL)
     except requests.ConnectionError:
         raise LLMError("failed to connect to the server")
 
@@ -19,7 +19,7 @@ def prompt_agent(question: str, context: str,  max_retries: int = config.NUM_RET
     for _ in range(max_retries):
         try:
             prompt = generate_prompt(question, context, error_message)
-            response = chat(model='llama3.1:8b', messages=[
+            response = chat(model=config.OLLAMA_MODEL, messages=[
                 {
                     'role': 'user',
                     'content': f'{prompt}',
