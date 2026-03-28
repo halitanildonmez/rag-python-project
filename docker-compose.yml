@@ -9,7 +9,7 @@ services:
     depends_on:
       - ollama
     profiles:
-      - cli  # only starts when explicitly called
+      - cli
 
   ollama:
     image: ollama/ollama
