@@ -12,7 +12,7 @@ def start_ollama_if_not_running():
     try:
         requests.get("http://localhost:11434")
     except requests.ConnectionError:
-        print("Ollama is already running")
+        raise LLMError("failed to connect to the server")
 
 def prompt_agent(question: str, context: str,  max_retries: int = config.NUM_RETRIES) -> LLMResponse:
     error_message = ""
@@ -25,9 +25,9 @@ def prompt_agent(question: str, context: str,  max_retries: int = config.NUM_RET
                     'content': f'{prompt}',
                 },
             ], format=LLMResponse.model_json_schema())
-            logger.log(logging.INFO, f"{error_message}: {response}")
+            logger.debug(f"{error_message}: {response}")
             parsed = LLMResponse.model_validate_json(response.message.content)
-            logger.info(f"Parsed response: {parsed}")
+            logger.debug(f"Parsed response: {parsed}")
             return parsed
         except Exception as e:
             error_message = f"{e}"

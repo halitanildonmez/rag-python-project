@@ -6,7 +6,7 @@ from query_pipeline import QueryPipeline
 from clean_sources_pipeline import clear_collection
 
 logging.basicConfig(
-    level=logging.INFO,
+    level=logging.DEBUG,
     format="%(asctime)s [%(levelname)s] %(message)s",
     datefmt="%H:%M:%S",
 )
@@ -18,8 +18,8 @@ def ingest_pipeline(args):
 
 def query_pipeline(args):
     query_pipeline_command = QueryPipeline()
-    res = query_pipeline_command.query(args.query)
-    logger.info(res)
+    answer = query_pipeline_command.query(args.query)
+    logger.info(answer)
 
 def clear(args):
     clear_collection()
